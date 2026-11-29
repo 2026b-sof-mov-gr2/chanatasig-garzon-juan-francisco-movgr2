@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PoliCanchas.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Login"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto" Padding="24,0,24,16">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="0,56,0,16">
+
+                <!-- Logo y nombre -->
+                <Border
+                    WidthRequest="100"
+                    HeightRequest="100"
+                    HorizontalOptions="Center"
+                    BackgroundColor="{StaticResource Primary}"
+                    Stroke="{StaticResource PrimaryLine}"
+                    StrokeThickness="3"
+                    StrokeShape="RoundRectangle 50">
+                    <Label
+                        Text="P"
+                        FontSize="52"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Border>
+                <Label Text="PoliCanchas" Style="{StaticResource LabelTitulo}" Margin="0,16,0,0" />
+                <Label
+                    Text="Reserva de canchas EPN"
+                    TextColor="{StaticResource Muted}"
+                    HorizontalTextAlignment="Center" />
+
+                <!-- Correo -->
+                <Label Text="Correo institucional" Style="{StaticResource LabelCampo}" Margin="0,40,0,6" />
+                <Border Style="{StaticResource Campo}">
+                    <Entry Placeholder="nombre@epn.edu.ec" Keyboard="Email" />
+                </Border>
+
+                <!-- Contraseña -->
+                <Label Text="Contraseña" Style="{StaticResource LabelCampo}" Margin="0,18,0,6" />
+                <Border Style="{StaticResource Campo}">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Entry Placeholder="••••••••" IsPassword="True" />
+                        <Image Grid.Column="1" Source="ic_eye" WidthRequest="24" HeightRequest="24" />
+                    </Grid>
+                </Border>
+
+                <HorizontalStackLayout Spacing="6" Margin="0,8,0,0">
+                    <Image Source="ic_info" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" />
+                    <Label Text="Usa tu correo @epn.edu.ec" Style="{StaticResource LabelAyuda}" />
+                </HorizontalStackLayout>
+
+                <Label
+                    Text="¿Olvidaste tu contraseña?"
+                    Style="{StaticResource LabelEnlace}"
+                    HorizontalOptions="End"
+                    Margin="0,10,0,0" />
+
+                <Button
+                    Text="Iniciar sesión"
+                    Style="{StaticResource BotonPrimario}"
+                    Margin="0,22,0,0"
+                    Clicked="OnLoginClicked" />
+
+                <Label HorizontalTextAlignment="Center" Margin="0,22,0,0">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="¿No tienes cuenta? " TextColor="{StaticResource Muted}" />
+                            <Span Text="Regístrate" TextColor="{StaticResource Primary}" FontAttributes="Bold" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRegistroTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Fecha y hora actual -->
+        <Border
+            Grid.Row="1"
+            HorizontalOptions="Center"
+            BackgroundColor="White"
+            Stroke="{StaticResource Line}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 18"
+            Padding="14,8">
+            <HorizontalStackLayout Spacing="8">
+                <Image Source="ic_clock" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" />
+                <Label x:Name="FechaHora" Text="Mar 10 nov 2026 · 11:19" FontSize="14" TextColor="{StaticResource Muted}" />
+            </HorizontalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

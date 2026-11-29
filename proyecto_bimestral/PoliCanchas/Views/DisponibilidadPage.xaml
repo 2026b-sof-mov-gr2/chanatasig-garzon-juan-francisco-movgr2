@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PoliCanchas.Views.DisponibilidadPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Disponibilidad">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,14,16,24" Spacing="14">
+
+            <!-- Filtros por tipo de cancha -->
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Spacing="10">
+                    <Border Style="{StaticResource FiltroActivo}">
+                        <HorizontalStackLayout Spacing="8">
+                            <Image Source="ic_futbol_w" WidthRequest="18" HeightRequest="18" />
+                            <Label Text="Fútbol" TextColor="White" FontAttributes="Bold" FontSize="15" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Border Style="{StaticResource FiltroInactivo}">
+                        <HorizontalStackLayout Spacing="8">
+                            <Image Source="ic_voley" WidthRequest="18" HeightRequest="18" />
+                            <Label Text="Vóley" FontAttributes="Bold" FontSize="15" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Border Style="{StaticResource FiltroInactivo}">
+                        <HorizontalStackLayout Spacing="8">
+                            <Image Source="ic_basquet" WidthRequest="18" HeightRequest="18" />
+                            <Label Text="Básquet" FontAttributes="Bold" FontSize="15" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <!-- Calendario de noviembre 2026 -->
+            <Border Style="{StaticResource Tarjeta}" Padding="12,14">
+                <VerticalStackLayout Spacing="8">
+
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Image Source="ic_chevron_left" WidthRequest="22" HeightRequest="22" />
+                        <Label
+                            Grid.Column="1"
+                            Text="Noviembre 2026"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center" />
+                        <Image Grid.Column="2" Source="ic_chevron_right" WidthRequest="22" HeightRequest="22" />
+                    </Grid>
+
+                    <!-- Días de la semana -->
+                    <Grid ColumnDefinitions="*,*,*,*,*,*,*" HeightRequest="28">
+                        <Label Grid.Column="0" Text="D" Style="{StaticResource DiaSemana}" />
+                        <Label Grid.Column="1" Text="L" Style="{StaticResource DiaSemana}" />
+                        <Label Grid.Column="2" Text="M" Style="{StaticResource DiaSemana}" />
+                        <Label Grid.Column="3" Text="M" Style="{StaticResource DiaSemana}" />
+                        <Label Grid.Column="4" Text="J" Style="{StaticResource DiaSemana}" />
+                        <Label Grid.Column="5" Text="V" Style="{StaticResource DiaSemana}" />
+                        <Label Grid.Column="6" Text="S" Style="{StaticResource DiaSemana}" />
+                    </Grid>
+
+                    <!-- Días del mes (1 de noviembre de 2026 cae domingo) -->
+                    <Grid
+                        ColumnDefinitions="*,*,*,*,*,*,*"
+                        RowDefinitions="42,42,42,42,42">
+                        
+                    <Label Grid.Row="0" Grid.Column="0" Text="1" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="0" Grid.Column="1" Text="2" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="0" Grid.Column="2" Text="3" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="0" Grid.Column="3" Text="4" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="0" Grid.Column="4" Text="5" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="0" Grid.Column="5" Text="6" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="0" Grid.Column="6" Text="7" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="1" Grid.Column="0" Text="8" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="9" Style="{StaticResource DiaLabel}" />
+                    <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource DiaVerde}">
+                        <Label Text="10" Style="{StaticResource DiaLabel}" TextColor="White" FontAttributes="Bold" />
+                    </Border>
+                    <Label Grid.Row="1" Grid.Column="3" Text="11" Style="{StaticResource DiaLabel}" />
+                    <Border Grid.Row="1" Grid.Column="4" Style="{StaticResource DiaOcre}">
+                        <Label Text="12" Style="{StaticResource DiaLabel}" TextColor="{StaticResource OcreInk}" FontAttributes="Bold" />
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="5" Style="{StaticResource DiaOcre}">
+                        <Label Text="13" Style="{StaticResource DiaLabel}" TextColor="{StaticResource OcreInk}" FontAttributes="Bold" />
+                    </Border>
+                    <Label Grid.Row="1" Grid.Column="6" Text="14" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="2" Grid.Column="0" Text="15" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="16" Style="{StaticResource DiaLabel}" />
+                    <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource DiaTerra}">
+                        <Label Text="17" Style="{StaticResource DiaLabel}" TextColor="{StaticResource TerraInk}" FontAttributes="Bold" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource DiaTerra}">
+                        <Label Text="18" Style="{StaticResource DiaLabel}" TextColor="{StaticResource TerraInk}" FontAttributes="Bold" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="4" Style="{StaticResource DiaOcre}">
+                        <Label Text="19" Style="{StaticResource DiaLabel}" TextColor="{StaticResource OcreInk}" FontAttributes="Bold" />
+                    </Border>
+                    <Label Grid.Row="2" Grid.Column="5" Text="20" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="2" Grid.Column="6" Text="21" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="3" Grid.Column="0" Text="22" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="3" Grid.Column="1" Text="23" Style="{StaticResource DiaLabel}" />
+                    <Border Grid.Row="3" Grid.Column="2" Style="{StaticResource DiaTerra}">
+                        <Label Text="24" Style="{StaticResource DiaLabel}" TextColor="{StaticResource TerraInk}" FontAttributes="Bold" />
+                    </Border>
+                    <Label Grid.Row="3" Grid.Column="3" Text="25" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="3" Grid.Column="4" Text="26" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="3" Grid.Column="5" Text="27" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="3" Grid.Column="6" Text="28" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="4" Grid.Column="0" Text="29" Style="{StaticResource DiaLabel}" />
+                    <Label Grid.Row="4" Grid.Column="1" Text="30" Style="{StaticResource DiaLabel}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Leyenda -->
+            <HorizontalStackLayout Spacing="16" Margin="4,0,0,0">
+                <HorizontalStackLayout Spacing="6">
+                    <Border
+                        WidthRequest="10"
+                        HeightRequest="10"
+                        BackgroundColor="White"
+                        Stroke="{StaticResource Line}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 5"
+                        VerticalOptions="Center" />
+                    <Label Text="Disponible" Style="{StaticResource LabelAyuda}" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="6">
+                    <BoxView WidthRequest="10" HeightRequest="10" CornerRadius="5" Color="{StaticResource Ocre}" VerticalOptions="Center" />
+                    <Label Text="Reservada" Style="{StaticResource LabelAyuda}" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="6">
+                    <BoxView WidthRequest="10" HeightRequest="10" CornerRadius="5" Color="{StaticResource Terra}" VerticalOptions="Center" />
+                    <Label Text="Ocupada" Style="{StaticResource LabelAyuda}" />
+                </HorizontalStackLayout>
+            </HorizontalStackLayout>
+
+            <Label Text="Horarios · mar 10 nov" Style="{StaticResource LabelSeccion}" />
+
+            <!-- Horario libre -->
+            <Border Style="{StaticResource Tarjeta}" Padding="14,10">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <Label Text="08:00 - 10:00" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" />
+                    <Border Grid.Column="1" Style="{StaticResource ChipVerde}">
+                        <HorizontalStackLayout Spacing="6">
+                            <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="4" Color="{StaticResource Primary}" VerticalOptions="Center" />
+                            <Label Text="Disponible" Style="{StaticResource ChipTextoVerde}" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Button Grid.Column="2" Text="Reservar" Style="{StaticResource BotonReservarChico}" Clicked="OnReservarClicked" />
+                </Grid>
+            </Border>
+
+            <!-- Horario reservado -->
+            <Border Style="{StaticResource Tarjeta}" Padding="14,10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="10:00 - 12:00" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" />
+                    <Border Grid.Column="1" Style="{StaticResource ChipOcre}">
+                        <HorizontalStackLayout Spacing="6">
+                            <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="4" Color="{StaticResource Ocre}" VerticalOptions="Center" />
+                            <Label Text="Reservada" Style="{StaticResource ChipTextoOcre}" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Horario ocupado (atenuado: no se puede reservar) -->
+            <Border Style="{StaticResource Tarjeta}" Padding="14,10" Opacity="0.6">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="14:00 - 16:00" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" />
+                    <Border Grid.Column="1" Style="{StaticResource ChipTerra}">
+                        <HorizontalStackLayout Spacing="6">
+                            <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="4" Color="{StaticResource Terra}" VerticalOptions="Center" />
+                            <Label Text="Ocupada" Style="{StaticResource ChipTextoTerra}" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "420976640958",
+    "project_id": "jfcg2026bmovgr2",
+    "storage_bucket": "jfcg2026bmovgr2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420976640958:android:e30fa493bfcb871903efef",
+        "android_client_info": {
+          "package_name": "com.example.jfcg2026bmovgr2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5VXwDB8LeuXLlqSJvChdgd5-TdgAzN6I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
