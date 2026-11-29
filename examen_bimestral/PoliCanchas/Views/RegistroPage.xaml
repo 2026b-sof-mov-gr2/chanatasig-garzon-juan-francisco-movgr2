@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PoliCanchas.Views.RegistroPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Crear cuenta">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,28">
+
+            <!-- Foto de perfil (opcional) -->
+            <Grid HorizontalOptions="Center" WidthRequest="112" HeightRequest="112">
+                <Border
+                    BackgroundColor="{StaticResource PrimaryTint}"
+                    Stroke="{StaticResource PrimaryLine}"
+                    StrokeThickness="1.5"
+                    StrokeDashArray="4,3"
+                    StrokeShape="RoundRectangle 56">
+                    <Image Source="ic_user_g" WidthRequest="40" HeightRequest="40" />
+                </Border>
+                <Border
+                    WidthRequest="32"
+                    HeightRequest="32"
+                    HorizontalOptions="End"
+                    VerticalOptions="End"
+                    BackgroundColor="{StaticResource Primary}"
+                    Stroke="White"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 16">
+                    <Image Source="ic_camera_w" WidthRequest="16" HeightRequest="16" />
+                </Border>
+            </Grid>
+            <Label
+                Text="Agregar foto de perfil"
+                Style="{StaticResource LabelEnlace}"
+                HorizontalOptions="Center"
+                Margin="0,10,0,0" />
+            <Label
+                Text="Opcional"
+                Style="{StaticResource LabelAyuda}"
+                HorizontalOptions="Center" />
+
+            <!-- Nombre -->
+            <Label Text="Nombre completo" Style="{StaticResource LabelCampo}" Margin="0,22,0,6" />
+            <Border Style="{StaticResource Campo}">
+                <Entry x:Name="NombreEntry" Placeholder="Tu nombre y apellido" MaxLength="60" />
+            </Border>
+
+            <!-- Correo -->
+            <Label Text="Correo institucional" Style="{StaticResource LabelCampo}" Margin="0,16,0,6" />
+            <Border Style="{StaticResource Campo}">
+                <Entry x:Name="CorreoEntry" Placeholder="nombre@epn.edu.ec" Keyboard="Email" />
+            </Border>
+
+            <!-- Contraseña -->
+            <Label Text="Contraseña" Style="{StaticResource LabelCampo}" Margin="0,16,0,6" />
+            <Border Style="{StaticResource Campo}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry x:Name="ClaveEntry" Placeholder="••••••••" IsPassword="True" TextChanged="OnClaveCambiada" />
+                    <Image Grid.Column="1" Source="ic_eye" WidthRequest="24" HeightRequest="24">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnVerClave" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Grid>
+            </Border>
+            <Label Text="Mínimo 8 caracteres" Style="{StaticResource LabelAyuda}" Margin="0,6,0,0" />
+
+            <!-- Confirmar contraseña -->
+            <Label Text="Confirmar contraseña" Style="{StaticResource LabelCampo}" Margin="0,16,0,6" />
+            <Border Style="{StaticResource Campo}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry x:Name="Clave2Entry" Placeholder="••••••••" IsPassword="True" TextChanged="OnClaveCambiada" />
+                    <Image Grid.Column="1" Source="ic_eye" WidthRequest="24" HeightRequest="24">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnVerClave2" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Grid>
+            </Border>
+            <HorizontalStackLayout x:Name="AvisoCoinciden" IsVisible="False" Spacing="6" Margin="0,6,0,0">
+                <Image Source="ic_check_g" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" />
+                <Label Text="Las contraseñas coinciden" TextColor="{StaticResource GreenInk}" FontSize="13" />
+            </HorizontalStackLayout>
+
+            <!-- Términos -->
+            <HorizontalStackLayout Spacing="6" Margin="0,18,0,0">
+                <CheckBox x:Name="TerminosCheck" VerticalOptions="Center" />
+                <Label Text="Acepto los términos y condiciones" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!-- Mensaje de error -->
+            <Label
+                x:Name="ErrorLabel"
+                IsVisible="False"
+                TextColor="{StaticResource TerraInk}"
+                FontSize="13"
+                Margin="0,10,0,0" />
+
+            <Button
+                Text="Registrarme"
+                Style="{StaticResource BotonPrimario}"
+                Margin="0,16,0,0"
+                Clicked="OnRegistrarClicked" />
+
+            <Label HorizontalTextAlignment="Center" Margin="0,18,0,0">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="¿Ya tienes cuenta? " TextColor="{StaticResource Muted}" />
+                        <Span Text="Inicia sesión" TextColor="{StaticResource Primary}" FontAttributes="Bold" />
+                    </FormattedString>
+                </Label.FormattedText>
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLoginTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

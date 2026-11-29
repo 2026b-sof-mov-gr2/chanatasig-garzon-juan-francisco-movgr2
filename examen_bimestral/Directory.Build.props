@@ -1,0 +1,8 @@
+<Project>
+  <!-- Mueve los archivos generados (obj/bin) a rutas cortas para evitar el error MAX_PATH de Windows.
+       El código fuente se queda en el repositorio; estas carpetas NO se suben a Git. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>C:\pc_obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>C:\pc_bin\$(MSBuildProjectName)\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

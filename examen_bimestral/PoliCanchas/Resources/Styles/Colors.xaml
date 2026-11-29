@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Paleta PoliCanchas: 3 colores principales + neutros cálidos (sin azul) -->
+
+    <!-- Verde bosque: marca, acciones y estado Disponible -->
+    <Color x:Key="Primary">#3A6B4F</Color>
+    <Color x:Key="PrimaryTint">#E6EFE9</Color>
+    <Color x:Key="PrimaryLine">#C9DACF</Color>
+    <Color x:Key="GreenInk">#2B5A40</Color>
+
+    <!-- Ocre apagado: estado Reservada -->
+    <Color x:Key="Ocre">#B8872B</Color>
+    <Color x:Key="OcreInk">#7A5712</Color>
+    <Color x:Key="OcreTint">#F6EEDA</Color>
+
+    <!-- Terracota: estado Ocupada y acciones destructivas -->
+    <Color x:Key="Terra">#B4532F</Color>
+    <Color x:Key="TerraInk">#9C4425</Color>
+    <Color x:Key="TerraTint">#F5E8E2</Color>
+
+    <!-- Neutros cálidos -->
+    <Color x:Key="Bg">#F6F5F2</Color>
+    <Color x:Key="Ink">#232623</Color>
+    <Color x:Key="Muted">#666A60</Color>
+    <Color x:Key="Line">#E4E2DC</Color>
+    <Color x:Key="Placeholder">#9A9D94</Color>
+    <Color x:Key="Scrim">#8C000000</Color>
+
+</ResourceDictionary>
